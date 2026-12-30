@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>遗忘囚笼 三维预览</title>
-<link rel="stylesheet" href="style.css?v=12310352">
+<link rel="stylesheet" href="style.css?v=12310613">
 </head>
 <body>
 <div id="loading" class="blue"><div class="win open on dlg"><div class="wt"><i data-ico="castle"></i><b>遗忘囚笼</b></div><div class="wb"><p>正在从网上取回城堡的模型和贴图，请稍候。</p><div id="loadtrack"><div id="loadbar"></div></div><div id="loadmsg">正在准备……</div><small>首次打开需要下载约 103 MB，建议使用 Wi-Fi</small><br><small id="fanmade">爱好者自制，非官方作品，不作商业用途。模型与贴图来自《黑暗之魂 II》与《艾尔登法环 黑夜君临》，版权归 FromSoftware 与万代南梦宫娱乐所有。</small></div></div></div>
@@ -58,10 +58,10 @@
 <div id="menu" hidden></div>
 <div id="cross"></div><div id="where"></div>
 <div id="compass"><div id="needle"></div><span id="nlabel">N</span></div>
-<script src="js/load.js?v=12310352"></script>
-<script src="js/desk.js?v=12310352"></script>
-<script src="js/quality.js?v=12310352"></script>
-<script src="js/foes.js?v=12310352"></script>
+<script src="js/load.js?v=12310613"></script>
+<script src="js/desk.js?v=12310613"></script>
+<script src="js/quality.js?v=12310613"></script>
+<script src="js/foes.js?v=12310613"></script>
 <script type="importmap">
 { "imports": { "three": "./lib/three/three.module.js",
                "three/addons/": "./lib/three/",
@@ -236,8 +236,8 @@ bFold.onclick = () => { fold(!document.body.classList.contains('fold')); bFold.b
   const eliteG = new THREE.Group(); scene.add(eliteG); window.eliteG = eliteG;
   { loadPack('elites').then(() => { const mats = {}; for (const [n, x, y, z, lx, lz, , , k, , npc, hp] of window.FOES_GEN.list) { if (k !== 9) continue; const d = ELITES.list.find(q => q.npc === npc); if (d) { const o = buildKind(ELITES, d, mats); o.position.set(x, y, -z); o.rotation.y = Math.atan2(lx - x, z - lz); eliteG.add(o); } eliteTag(n, hp, x, y + 3.1, -z); } }); }
   function eliteTag(n, hp, x, y, z) { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 160; const c = cv.getContext('2d'); c.textAlign = 'center'; c.lineWidth = 8; c.strokeStyle = '#000'; c.fillStyle = '#ff9b3d'; c.font = 'bold 60px Microsoft YaHei'; [[n.replace(/ 1$/, ''), 66], ['生命值 ' + hp, 138]].forEach(q => { c.strokeText(q[0], 256, q[1]); c.fillText(q[0], 256, q[1]); }); const l = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false })); l.position.set(x, y, z); l.scale.set(2.8, .875, 1); eliteG.add(l); }
-  { window.PV = { renderer, THREE, scene, camera, orbit, geom, mat, solids, pickables, MeshBVH, P3, resetNear: () => { nearAt = null; } }; const s = document.createElement('script'); s.src = 'js/room6.js?v=12310352'; document.head.append(s); const s2 = document.createElement('script'); s2.src = 'js/shore2.js?v=12310352'; document.head.append(s2); const s3 = document.createElement('script'); s3.src = 'js/respawn.js?v=12310352'; document.head.append(s3); const s5 = document.createElement('script'); s5.src = 'js/sync.js?v=12310352'; document.head.append(s5); /* switches, not-in-game marks, moving, export: made in 预览同步 */ /* castle respawn points, switch in the panel */ }
-  const trunkG = new THREE.Group(); scene.add(trunkG); window.trunkG = trunkG; { const ts = document.createElement('script'); ts.src = 'js/trunks.js?v=12310352'; ts.onload = () => { const geo = n => { const g = new THREE.BufferGeometry(), q = SINSHAPE[n]; g.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); g.setIndex(q.i); g.computeVertexNormals(); return g; }; const A = new THREE.InstancedMesh(geo('AEG596_600'), new THREE.MeshLambertMaterial({ color: 0x25304f, side: THREE.DoubleSide }), TRUNKS.length), o = new THREE.Object3D(); TRUNKS.forEach((t, i) => { o.position.set(t[0], t[1], -t[2]); o.rotation.set(0, t[3] * Math.PI / 180, 0); o.scale.setScalar(t[4]); o.updateMatrix(); A.setMatrixAt(i, o.matrix); }); A.frustumCulled = false; trunkG.add(A); }; document.head.append(ts); }
+  { window.PV = { renderer, THREE, scene, camera, orbit, geom, mat, solids, pickables, MeshBVH, P3, resetNear: () => { nearAt = null; } }; const s = document.createElement('script'); s.src = 'js/room6.js?v=12310613'; document.head.append(s); const s2 = document.createElement('script'); s2.src = 'js/shore2.js?v=12310613'; document.head.append(s2); const s3 = document.createElement('script'); s3.src = 'js/respawn.js?v=12310613'; document.head.append(s3); const s5 = document.createElement('script'); s5.src = 'js/sync.js?v=12310613'; document.head.append(s5); /* switches, not-in-game marks, moving, export: made in 预览同步 */ /* castle respawn points, switch in the panel */ }
+  const trunkG = new THREE.Group(); scene.add(trunkG); window.trunkG = trunkG; { const ts = document.createElement('script'); ts.src = 'js/trunks.js?v=12310613'; ts.onload = () => { const geo = n => { const g = new THREE.BufferGeometry(), q = SINSHAPE[n]; g.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); g.setIndex(q.i); g.computeVertexNormals(); return g; }; const A = new THREE.InstancedMesh(geo('AEG596_600'), new THREE.MeshLambertMaterial({ color: 0x25304f, side: THREE.DoubleSide }), TRUNKS.length), o = new THREE.Object3D(); TRUNKS.forEach((t, i) => { o.position.set(t[0], t[1], -t[2]); o.rotation.set(0, t[3] * Math.PI / 180, 0); o.scale.setScalar(t[4]); o.updateMatrix(); A.setMatrixAt(i, o.matrix); }); A.frustumCulled = false; trunkG.add(A); }; document.head.append(ts); }
 let creator = false; const $ = id => document.getElementById(id);
 function clutter(on) { scene.children.forEach(o => { if (o.isSprite || o === window.gridLines) o.visible = on; }); entryArrow.visible = on; }
 $('bCreator').onclick = () => { walking = false; lastOk = null; vy = 0; creator = true; if (camera.position.distanceTo(castle.position) > 300) { camera.position.set(300, 68, -75); camera.lookAt(240, 72, -68); } flying = true; orbit.enabled = false; setMode('bNone'); document.activeElement.blur(); fold(true); free = false; fly.lock(); setTimeout(startFree, 700); };
