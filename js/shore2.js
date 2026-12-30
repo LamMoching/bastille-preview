@@ -1,0 +1,8 @@
+(async () => { const load = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); }), wait = ms => new Promise(r => setTimeout(r, ms));
+ for (const s of ['shore2_cut.js', 'shore2_put.js', 'shore2_pit.js']) await load('js/' + s + '?v=12302225'); await loadPack('shore2_models');
+ for (let i = 0, last = -1; i < 240; i++) { let n = 0; if (window.PV) PV.scene.traverse(o => { if (o.isMesh && o.name === 'castle') n++; }); if (n > 0 && n === last) break; last = n; await wait(700); }
+ const { P3, mat } = PV; Object.assign(P3.tex, NOKM.tex); Object.assign(P3.mats, NOKM.mats); window.PIT106 = new Set(); for (const k in P3.mats) if (/aet912_(106|100|107)_a/.test(P3.mats[k].t + '')) PIT106.add(mat(k));
+ shoreCut(); await wait(30); shorePut(SHORE2); await wait(30); pitShow();
+ const bar = document.createElement('div'); bar.id = 'shoreP'; bar.style.cssText = 'position:fixed;left:720px;top:52px;z-index:20;font:13px Microsoft YaHei;background:rgba(20,24,32,.8);padding:6px 8px;border-radius:6px';
+ for (const [t, p, q] of [['从南墙看海岸', [204.5, 85.5, -151.5], [222, 30, -190]], ['从海上看', [160, 60, -300], [225, 15, -180]], ['钟楼深渊', [284, 96, -176.5], [286, 40, -135]], ['圆塔深渊', [193.5, 79, -90], [212, 58, -84]]]) { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'background:#2d343f;color:#eee;margin:2px 4px 2px 0'; b.onclick = () => { PV.camera.position.set(p[0], p[1], -p[2]); PV.orbit.target.set(q[0], q[1], -q[2]); PV.orbit.update(); b.blur(); }; bar.append(b); }
+ document.body.append(bar); window.shoreReady = true; })().catch(e => console.error('shore2', e));
