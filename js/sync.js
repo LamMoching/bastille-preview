@@ -1,5 +1,5 @@
 (async () => { const here = document.currentScript.src, load = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); }), wait = ms => new Promise(r => setTimeout(r, ms));
-await load(/[?&]marks=([\w.-]+)/.test(location.search) ? RegExp.$1 : 'js/marks.js?v=12310613'); for (let i = 0; i < 600 && !(window.room6Ready && window.respawnG && window.PV); i++) await wait(100);
+await load(/[?&]marks=([\w.-]+)/.test(location.search) ? RegExp.$1 : 'js/marks.js?v=12310626'); for (let i = 0; i < 600 && !(window.room6Ready && window.respawnG && window.PV); i++) await wait(100);
 const { THREE, scene, camera, orbit, renderer = window.renderer, pickables, solids } = PV, M = webMarks(window.MARKS), R = Math.PI / 180, NOT = '#e07bff', MOVED = '#ffc23d';
 const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
 const K = {
