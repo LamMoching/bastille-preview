@@ -1,5 +1,5 @@
 (async () => { const load = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); }), wait = ms => new Promise(r => setTimeout(r, ms));
- for (const s of ['shore2_cut.js', 'shore2_put.js', 'shore2_pit.js']) await load('js/' + s + '?v=12310911'); await loadPack('shore2_models');
+ for (const s of ['shore2_cut.js', 'shore2_put.js', 'shore2_pit.js']) await load('js/' + s + '?v=12311417'); await loadPack('shore2_models');
  for (let i = 0, last = -1; i < 240; i++) { let n = 0; if (window.PV) PV.scene.traverse(o => { if (o.isMesh && o.name === 'castle') n++; }); if (n > 0 && n === last) break; last = n; await wait(700); }
  const { P3, mat } = PV; Object.assign(P3.tex, NOKM.tex); Object.assign(P3.mats, NOKM.mats); window.PIT106 = new Set(); for (const k in P3.mats) if (/aet912_(106|100|107)_a/.test(P3.mats[k].t + '')) PIT106.add(mat(k));
  shoreCut(); await wait(30); shorePut(SHORE2); await wait(30); pitShow();
