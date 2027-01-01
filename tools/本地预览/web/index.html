@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地图预览</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9db2c6; font: 14px/1.5 "Microsoft YaHei", sans-serif; color: #1d2126; }
+  canvas { display: block; outline: none; }
+  .box { position: absolute; background: #f4f2ecee; border: 1px solid #5b6068; padding: 10px 12px; }
+  #side { left: 10px; top: 10px; width: 236px; max-height: calc(100vh - 42px); overflow: auto; }
+  #side h1 { font-size: 16px; margin: 0 0 4px; } #side h2 { font-size: 13px; margin: 12px 0 4px; }
+  #about { color: #4a5058; font-size: 12px; }
+  label { display: block; cursor: pointer; }
+  button, input, select { font: inherit; } button { cursor: pointer; margin: 2px 2px 2px 0; }
+  input[type=text] { width: 100%; box-sizing: border-box; } .xyz { display: flex; gap: 4px; margin: 4px 0; }
+  #pick { right: 10px; top: 10px; width: 270px; display: none; } #pick b { word-break: break-all; }
+  #pick table { border-collapse: collapse; margin: 6px 0; } #pick td { padding: 1px 8px 1px 0; vertical-align: top; word-break: break-all; }
+  #state { left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 12px; white-space: nowrap; }
+  #cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #000; pointer-events: none; }
+  #load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #e9e6de; font-size: 18px; text-align: center; white-space: pre-line; }
+  .flag { border-top: 1px solid #b9b6ad; padding: 5px 0; } .flag small { color: #4a5058; }
+  #help { font-size: 12px; color: #33383f; margin: 0; padding-left: 16px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.js", "three-mesh-bvh": "./lib/three-mesh-bvh/index.module.js" } }</script>
+</head>
+<body>
+<div id="side" class="box">
+  <h1>地图预览</h1><div id="about"></div>
+  <h2>怎么动</h2>
+  <ul id="help"><li>按住鼠标拖：转头</li><li>W A S D：走，Q 下、E 上，Shift 加快</li><li>滚轮：改飞行快慢</li><li>左键点一下：看这是什么</li><li>F：落地走路，再按一次飞起来；空格跳</li><li>R：在正中间的点插旗</li></ul>
+  <h2>显示</h2>
+  <label><input type="checkbox" id="cAsset" checked> 原版的物件</label>
+  <label><input type="checkbox" id="cMine" checked> 我加的、改过的</label>
+  <label><input type="checkbox" id="cTint"> 把我的染成橙色</label>
+  <label><input type="checkbox" id="cFoe" checked> 敌人（红柱子）</label>
+  <label><input type="checkbox" id="cCol"> 碰撞（蓝色网）</label>
+  <h2>去一个地方</h2>
+  <select id="goTile"></select>
+  <div class="xyz"><input type="text" id="goX" placeholder="X"><input type="text" id="goY" placeholder="Y"><input type="text" id="goZ" placeholder="Z"><button id="bGo">去</button></div>
+  <button id="bTop">从天上看</button><button id="bMine">找我的东西</button>
+  <h2>旗子</h2>
+  <div id="flags"></div><button id="bOut">导出旗子</button>
+</div>
+<div id="pick" class="box"></div>
+<div id="state" class="box"></div>
+<div id="cross"></div>
+<div id="load">正在打开……</div>
+<script>
+  addEventListener('error', e => { const l = document.getElementById('load'); if (l) l.textContent = '打不开：' + (e.message || '网页的文件不全') + '\n如果是直接双击打开的网页，请改用「2_打开预览.bat」'; }, true);
+  if (location.protocol === 'file:') document.getElementById('load').textContent = '不能直接双击这个网页。\n请回到上一层，双击「2_打开预览.bat」';
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

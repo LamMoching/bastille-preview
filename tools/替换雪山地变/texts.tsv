@@ -1,0 +1,15 @@
+﻿# language	table	number	text
+zhocn	CL_MenuText	131111	出现中的特异地形：{中文名字}
+zhocn	CL_MenuText	337951	特异地形出现中：{中文名字}
+zhocn	EventTextForTalk	26100022	{中文名字}
+zhocn	EventTextForTalk	26101022	要引发特异地形“{中文名字}”吗？\n\n为王之证的所需数量：１\n\n※如果目前正在匹配，会取消此操作
+zhocn	EventTextForTalk	26101042	目前特异地形“{中文名字}”已经出现，\n您确定还要引发吗？\n为王之证的所需数量：１
+zhocn	TutorialTitle	403420	特异地形：{中文名字}
+zhocn	TutorialBody	403420	{中文介绍}
+engus	CL_MenuText	131111	{英文名字}
+engus	CL_MenuText	337951	Earth is shifting: {英文名字}
+engus	EventTextForTalk	26100022	{英文名字}
+engus	EventTextForTalk	26101022	Conjure Shifting Earth: {英文名字}?\nRequired Sovereign Sigils: 1\nN.B. If you are currently matchmaking, this will be cancelled.
+engus	EventTextForTalk	26101042	Shifting Earth: {英文名字} is already in effect.\nConjure this event regardless?\nRequired Sovereign Sigils: 1
+engus	TutorialTitle	403420	Shifting Earth: {英文名字}
+engus	TutorialBody	403420	{英文介绍}
