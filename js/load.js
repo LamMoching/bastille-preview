@@ -1,6 +1,6 @@
 // 下载并解开模型和贴图。data/*.bin 是压缩过的数据，data/*.js 是它们的目录。
 (() => {
-  const V = '01012211', SIZES = {"castle3":28570148,"data":4604840,"elites":24221983,"env3":44195671,"kinds":43074762,"lod":4273701,"room6_models":26302792,"shore2_models":4633557,"tex3":27690466,"tex3_hi":67978007}, got = {}, jobs = {}, $ = id => document.getElementById(id);
+  const V = '01020747', SIZES = {"castle3":28569496,"data":4604840,"elites":24627318,"env3":44195671,"kinds":43074762,"lod":4273634,"room6_models":26302792,"shore2_models":4633557,"tex3":27690466,"tex3_hi":67978007}, got = {}, jobs = {}, $ = id => document.getElementById(id);
   let cur = null, queue = Promise.resolve();
   window._B = (o, n, planes) => { const a = cur.slice(o, o + n); if (!planes) return a; const r = new Uint8Array(n), q = n / 4; for (let i = 0; i < q; i++) { r[i * 4] = a[i]; r[i * 4 + 1] = a[q + i]; r[i * 4 + 2] = a[2 * q + i]; r[i * 4 + 3] = a[3 * q + i]; } return r; };
   window._H = (o, n) => ({ later: [o, n] });
