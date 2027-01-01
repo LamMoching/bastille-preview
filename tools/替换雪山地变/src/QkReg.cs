@@ -58,6 +58,7 @@ class P {
     if (test) { var p = B.Edit("MapPatternSet"); int on = 0, off = 0; foreach (var r in p.Rows) { if (r.ID % 10 == 1 && I(r, "weight") > 0) { on++; continue; } if (r.ID % 10 == 1) continue; Set(r, "weight", 0); Set(r, "chaosMatchWeight", 0); off++; } Say("TEST: only the castle round can be drawn: sets on " + on + " off " + off); }
     foreach (var n in B.Dirty) B.F(n).Bytes = B.Get(n).Write(); SFUtil.EncryptNightreignRegulation(a[4], B.B, B.B.Compression);
     var W = new Reg(a[4]); foreach (var n in B.Dirty) { var x = W.Get(n); var y = B.Get(n); if (x.Rows.Count != y.Rows.Count || !x.Rows.Select(z => z.ID + Sig(z)).SequenceEqual(y.Rows.Select(z => z.ID + Sig(z)))) Bad("reread " + n); }
+    CheckRounds(W, new Reg(a[0]));
     Say("tables written " + B.Dirty.Count + ": " + string.Join(" ", B.Dirty.OrderBy(x => x)) + "  问题 " + bad); R.Close(); Environment.Exit(bad == 0 ? 0 : 3);
   }
   static PARAM.Row Row(PARAM p, int id) { return p.Rows.FirstOrDefault(x => x.ID == id); }
@@ -75,7 +76,16 @@ class P {
         if (rows) { L.Rows.RemoveAll(x => I(x, "patternId") == to); foreach (var s in places[from]) { if (Shut.Contains(I(s, "attachId"))) continue; var n = Copy(L, s, NewId(L)); Set(n, "patternId", to); L.Rows.Add(n); cnt++; } }
         plan.Add(to + "\t" + set + "\t" + lord + "\t" + from + "\t" + I(nn, "playArea1") + "\t" + I(nn, "playArea2") + "\t" + I(nn, "bossId1") + "\t" + I(nn, "bossId2") + "\t" + cnt); made++; }
       if (pick.Count < g.Count()) Say("  lord " + lord + " set " + set + ": only " + pick.Count + " fitting normal patterns for " + g.Count() + ", some repeat"); }
+    // the game reads the finished rounds with a pointer that only moves forward, so the rows must stand in the order of the round numbers
+    InOrder(F); if (rows) InOrder(L);
     Say("castle patterns made " + made + "  finished places " + (rows ? "copied" : "table is empty in this base, drawn live")); R.WriteLine("pattern\tset\tnightlord\tcopied from\tday 1 circle\tday 2 circle\tnight boss 1\tnight boss 2\tplaces"); foreach (var s in plan) R.WriteLine(s);
   }
+  // rows sorted by round number, rows of one round keep their order; the row numbers are given out again from small to large
+  static void InOrder(PARAM p) { var ids = p.Rows.Select(x => x.ID).OrderBy(x => x).ToList(); var l = p.Rows.OrderBy(x => I(x, "patternId")).ToList(); p.Rows.Clear(); for (int i = 0; i < l.Count; i++) { l[i].ID = ids[i]; p.Rows.Add(l[i]); } }
+  // the written file: round numbers and row numbers never go back, no round is lost, every round that is not a mountain round is as before
+  static void CheckRounds(Reg W, Reg O) { var snow = new HashSet<int>(O.Get("LotResultMapPatternFlag").Rows.Where(x => I(x, "rareMap") == 1).Select(x => I(x, "patternId")));
+    foreach (var n in new[] { "LotResultMapPatternFlag", "LotResultSmallBaseAndSpot", "LotResultPlayAreaParam" }) { var r = W.Get(n).Rows; var o = O.Get(n).Rows; for (int i = 1; i < r.Count; i++) { if (I(r[i], "patternId") < I(r[i - 1], "patternId")) { Bad("局的编号倒退了，后面的局会抽不到：" + n + " 第 " + (i + 1) + " 行"); break; } if (r[i].ID <= r[i - 1].ID) { Bad("行号没有从小到大：" + n + " 第 " + (i + 1) + " 行"); break; } }
+      if (o.Count < 2) continue; var x = Rounds(r); var y = Rounds(o); foreach (var k in y.Keys) { string v; if (!x.TryGetValue(k, out v)) Bad("少了一局：" + n + " " + k); else if (!snow.Contains(k) && v != y[k]) Bad("别的地貌的局被改了：" + n + " " + k); } Say("rounds in order: " + n + "  " + x.Count + " of " + y.Count); } }
+  static Dictionary<int, string> Rounds(List<PARAM.Row> l) { return l.GroupBy(x => I(x, "patternId")).ToDictionary(g => g.Key, g => string.Join("\n", g.Select(Sig))); }
   static Dictionary<PARAM, int> last = new Dictionary<PARAM, int>(); static int NewId(PARAM p) { int v; if (!last.TryGetValue(p, out v)) v = p.Rows.Max(x => x.ID); last[p] = ++v; return v; }
 }
