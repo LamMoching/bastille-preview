@@ -5,6 +5,7 @@
 - 城堡的网页预览：https://lammoching.github.io/bastille-preview/
 - `tools/`：移植过程中使用的 Windows 小工具，可用于修改自己的地图
 - [《遗忘囚笼移植日志》](移植日志/README.md)：移植经过、心得和可以照着做的步骤
+- [遗忘囚笼画册](https://lammoching.github.io/bastille-preview/画册/)：城堡、人物和物件的图，以及改过的设计稿
 
 ## 网页预览
 
